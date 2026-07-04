@@ -13,8 +13,7 @@ actions:
         conditions:
           - condition: template
             value_template: >-
-              {{ now().month == 6 and now().day >= 28 or now().month == 7 and
-              now.day <= 4 }}
+              {{ (now().month == 6 and now().day >= 28) or (now().month == 7 and now().day <= 4) }}
           - condition: sun
             after: sunset
           - condition: time

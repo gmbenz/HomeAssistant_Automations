@@ -2,7 +2,7 @@ alias: Christmas
 description: ""
 triggers:
   - trigger: time_pattern
-    seconds: /5
+    seconds: /4
 actions:
   - condition: or
     conditions:
@@ -10,6 +10,9 @@ actions:
         value_template: "{{ test == 1 }}"
       - condition: and
         conditions:
+          - condition: template
+            value_template: >-
+              {{ (now().month == 11 and now().day >= 28) or (now().month == 12) }}
           - condition: sun
             after: sunset
           - condition: time
@@ -20,7 +23,7 @@ actions:
           entity_id:
             - "{{bulbs[test].left}}"
         data:
-          color_name: "{{colors[((now().second/5+0)%2)|int]}}"
+          color_name: "{{colors[((now().second/4+0)%2)|int]}}"
           brightness_pct: 100
           transition: 0
       - action: light.turn_on
@@ -28,7 +31,7 @@ actions:
           entity_id:
             - "{{bulbs[test].right}}"
         data:
-          color_name: "{{colors[((now().second/5+1)%2)|int]}}"
+          color_name: "{{colors[((now().second/4+1)%2)|int]}}"
           brightness_pct: 100
           transition: 0
       - action: light.turn_on
@@ -37,7 +40,7 @@ actions:
             - "{{bulbs[test].porch1}}"
             - "{{bulbs[test].porch2}}"
         data:
-          color_name: "{{colors[((now().second/5+0)%2)|int]}}"
+          color_name: "{{colors[((now().second/4+0)%2)|int]}}"
           brightness_pct: 100
           transition: 0
 mode: single
