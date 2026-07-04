@@ -12,7 +12,11 @@ actions:
         conditions:
           - condition: template
             value_template: >-
-              {{ (now().month == 11 and now().day >= 28) or (now().month == 12) }}
+              {% set today = now() %}
+              {% set nov1 = today.replace(month=11, day=1) %}
+              {% set first_thursday_offset = (3 - nov1.weekday()) % 7 %}
+              {% set thanksgiving_day = 1 + first_thursday_offset + 21 %}
+              {{ (today.month == 11 and today.day > thanksgiving_day) or today.month == 12 }}
           - condition: sun
             after: sunset
           - condition: time

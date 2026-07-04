@@ -11,6 +11,9 @@ actions:
         value_template: "{{ test == 1 }}"
       - condition: and
         conditions:
+          - condition: template
+            value_template: >-
+              {{ now().month == 2 and 7 < now().day and now().day <= 14 }}
           - condition: sun
             after: sunset
           - condition: time
