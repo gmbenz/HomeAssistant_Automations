@@ -1,5 +1,5 @@
 alias: Halloween
-description: ""
+description: ''
 triggers:
   - trigger: time_pattern
     seconds: /5
@@ -7,44 +7,50 @@ actions:
   - condition: or
     conditions:
       - condition: template
-        value_template: "{{ test == 1 }}"
+        value_template: '{{ test == 1 }}'
       - condition: and
         conditions:
-          - condition: template
-            value_template: >-
-              {{ now().month == 10 and now().day >= 10 }}
-          - condition: sun
-            after: sunset
+          - condition: or
+            conditions:
+              - condition: and
+                conditions:
+                  - condition: template
+                    value_template: '{{ now().month == 10 and now().day >= 10 }}'
+                  - condition: sun
+                    after: sunset
+              - condition: template
+                value_template: >-
+                  {{ now().month == 10 and now().day == 31 and now().hour >= 5 }}
           - condition: time
-            before: "23:59:59"
+            before: '23:59:59'
   - parallel:
       - sequence:
-          - delay: "{{range(2)|random}}"
+          - delay: '{{range(2)|random}}'
           - action: light.turn_on
             target:
-              entity_id: "{{bulbs[test].left}}"
+              entity_id: '{{bulbs[test].left}}'
             data:
-              color_name: "{{colors[range(3)|random]}}"
+              color_name: '{{colors[range(3)|random]}}'
               brightness_pct: 100
               transition: 0
       - sequence:
-          - delay: "{{range(2)|random}}"
+          - delay: '{{range(2)|random}}'
           - action: light.turn_on
             target:
-              entity_id: "{{bulbs[test].right}}"
+              entity_id: '{{bulbs[test].right}}'
             data:
-              color_name: "{{colors[range(3)|random]}}"
+              color_name: '{{colors[range(3)|random]}}'
               brightness_pct: 100
               transition: 0
       - sequence:
-          - delay: "{{range(2)|random}}"
+          - delay: '{{range(2)|random}}'
           - action: light.turn_on
             target:
               entity_id:
-                - "{{bulbs[test].porch1}}"
-                - "{{bulbs[test].porch2}}"
+                - '{{bulbs[test].porch1}}'
+                - '{{bulbs[test].porch2}}'
             data:
-              color_name: "{{colors[range(3)|random]}}"
+              color_name: '{{colors[range(3)|random]}}'
               brightness_pct: 100
               transition: 0
 mode: single
