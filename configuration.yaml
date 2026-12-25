@@ -1,0 +1,18 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Text to speech
+tts:
+  - platform: google_translate
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+homeassistant:
+  #internal_url: "https://homeassistant.local:8123"
+  latitude: 40.03531
+  longitude: -86.15743
+  elevation: 853
+  #unit_system: us_customary
+  #time_zone: America/Indianapolis
