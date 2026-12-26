@@ -1,3 +1,198 @@
+####################
+- id: '1764680549081'
+  alias: 00:00
+  description: ''
+  triggers:
+  - trigger: time
+    at: 00:00:00
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 2700
+        transition: 0
+      target:
+        entity_id:
+        - light.tl_driveway_left
+        - light.tl_driveway_right
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 4600
+        transition: 0
+      target:
+        entity_id:
+        - light.tl_porch_1
+        - light.tl_porch_2
+    - action: switch.turn_off
+      target:
+        entity_id:
+        - switch.tl_garage_plugs_switch_1
+        - switch.tl_garage_plugs_switch_2
+        - switch.tl_outside_plugs_switch_1
+        - switch.tl_outside_plugs_switch_2
+      data: {}
+  mode: single
+####################
+- id: '1767464974414'
+  alias: 02:30
+  description: ''
+  triggers:
+  - trigger: time
+    at: 02:30:00
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: ffbada70f491a35192cd25caae7e820d
+    entity_id: 5b70c35aa0cce862fe31ceb3f76437fc
+    domain: light
+  - type: turn_off
+    device_id: c10aeb3d91b7875464246c35b103da3d
+    entity_id: c26995146f5f272995a0fd3eceb7baa9
+    domain: light
+  - type: turn_off
+    device_id: aec02254c63450d985e844f71469ed6e
+    entity_id: fdf2323f5365cf33bdde0b8a8f97ec89
+    domain: light
+  mode: single
+####################
+- id: '1764634475106'
+  alias: 08:30
+  description: ''
+  triggers:
+  - trigger: time
+    at: 08:30:00
+  conditions: []
+  actions:
+  - action: switch.turn_on
+    data: {}
+    target:
+      entity_id:
+      - switch.tl_cpap_power
+      - switch.tl_inside_plug
+  mode: single
+####################
+- id: '1764626646958'
+  alias: Sunrise
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunrise
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_off
+      data: {}
+      target:
+        entity_id:
+        - light.tl_driveway_left
+        - light.tl_driveway_right
+        - light.tl_porch_1
+        - light.tl_porch_2
+    - action: switch.turn_on
+      data: {}
+      target:
+        entity_id:
+        - switch.unnamed_ks240_led_3
+        - switch.tl_garage_plugs_switch_2
+        - switch.tl_outside_plugs_switch_2
+        - switch.tl_village_plug
+        - switch.christmas
+        - switch.mantle
+  mode: single
+####################
+- id: '1764592518819'
+  alias: Sunset
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 2700
+        transition: 0
+      target:
+        entity_id:
+        - light.tl_driveway_left
+        - light.tl_driveway_right
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 4600
+        transition: 0
+      target:
+        entity_id:
+        - light.tl_porch_1
+        - light.tl_porch_2
+    - action: switch.turn_on
+      target:
+        entity_id:
+        - switch.tl_garage_plugs_switch_1
+        - switch.tl_garage_plugs_switch_2
+        - switch.tl_outside_plugs_switch_1
+        - switch.tl_outside_plugs_switch_2
+      data: {}
+  mode: single
+####################
+- id: '1764600404924'
+  alias: Sunset -1 Hour
+  description: ''
+  triggers:
+  - trigger: sun
+    event: sunset
+    offset: -00:60:00
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        transition: 0
+      target:
+        entity_id:
+        - light.tl_lamp
+        - light.sink_light
+    - action: switch.turn_on
+      data: {}
+      target:
+        entity_id:
+        - switch.tl_bedroom_plug_switch_1
+        - switch.tl_bedroom_plug_switch_2
+        - switch.tl_fireplace
+  mode: single
+####################
+- id: '1764851971534'
+  alias: Vacay Off
+  description: ''
+  triggers:
+  - trigger: time
+    at: '23:30:00'
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_off
+      data: {}
+      target:
+        entity_id:
+        - light.tl_lamp
+        - light.sink_light
+    - action: switch.turn_off
+      data: {}
+      target:
+        entity_id:
+        - switch.tl_bedroom_plug_switch_1
+        - switch.tl_bedroom_plug_switch_2
+        - switch.tl_fireplace
+        - switch.christmas
+        - switch.mantle
+  mode: single
+####################
 - id: '1723380157374'
   alias: Christmas
   description: ''
@@ -61,6 +256,69 @@
     colors:
     - red
     - green
+####################
+- id: '1753039064595'
+  alias: Fourth of July
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /4
+  conditions: []
+  actions:
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ test == 1 }}'
+    - condition: and
+      conditions:
+      - condition: template
+        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month
+          == 7 and now().day <= 4) }}'
+      - condition: sun
+        after: sunset
+      - condition: time
+        before: '23:59:59'
+  - parallel:
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].left}}'
+      data:
+        color_name: '{{colors[((now().second/4+0)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].right}}'
+      data:
+        color_name: '{{colors[((now().second/4+1)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].porch1}}'
+        - '{{bulbs[test].porch2}}'
+      data:
+        color_name: '{{colors[((now().second/4+2)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+  mode: single
+  variables:
+    test: 0
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+    colors:
+    - red
+    - white
+    - blue
+####################
 - id: '1728359141432'
   alias: Halloween
   description: ''
@@ -133,336 +391,7 @@
     - orangered
     - green
     - purple
-###########################
-- id: '1728473574794'
-  alias: Test Christmas
-  description: ''
-  triggers:
-  - trigger: time_pattern
-    seconds: /4
-  actions:
-  - condition: or
-    conditions:
-    - condition: template
-      value_template: '{{ test == 1 }}'
-    - condition: and
-      conditions:
-      - condition: template
-        value_template: '{% set today = now() %}
-                         {% set nov1 = today.replace(month=11,day=1) %}
-                         {% set first_thursday_offset = (3 - nov1.weekday()) % 7 %}
-                         {% set thanksgiving_day = 1 + first_thursday_offset + 21 %}
-                         {{ (today.month == 11 and today.day > thanksgiving_day) or today.month == 12 }}'
-      - condition: sun
-        after: sunset
-      - condition: time
-        before: '23:59:59'
-  - parallel:
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].left}}'
-      data:
-        color_name: '{{colors[((now().second/4+0)%2)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].right}}'
-      data:
-        color_name: '{{colors[((now().second/4+1)%2)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].porch1}}'
-        - '{{bulbs[test].porch2}}'
-      data:
-        color_name: '{{colors[((now().second/4+0)%2)|int]}}'
-        brightness_pct: 100
-        transition: 0
-  mode: single
-  variables:
-    test: 1
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-    colors:
-    - red
-    - green
-###########################
-- id: '1728473606799'
-  alias: Test Halloween
-  description: ''
-  triggers:
-  - trigger: time_pattern
-    seconds: /5
-  actions:
-  - condition: or
-    conditions:
-    - condition: template
-      value_template: '{{ test == 1 }}'
-    - condition: and
-      conditions:
-      - condition: template
-        value_template: '{{ now().month == 10 and now().day >= 10 }}'
-      - condition: sun
-        after: sunset
-      - condition: time
-        before: '23:59:59'
-  - parallel:
-    - sequence:
-      - delay: '{{range(2)|random}}'
-      - action: light.turn_on
-        target:
-          entity_id: '{{bulbs[test].left}}'
-        data:
-          color_name: '{{colors[range(3)|random]}}'
-          brightness_pct: 100
-          transition: 0
-    - sequence:
-      - delay: '{{range(2)|random}}'
-      - action: light.turn_on
-        target:
-          entity_id: '{{bulbs[test].right}}'
-        data:
-          color_name: '{{colors[range(3)|random]}}'
-          brightness_pct: 100
-          transition: 0
-    - sequence:
-      - delay: '{{range(2)|random}}'
-      - action: light.turn_on
-        target:
-          entity_id:
-          - '{{bulbs[test].porch1}}'
-          - '{{bulbs[test].porch2}}'
-        data:
-          color_name: '{{colors[range(3)|random]}}'
-          brightness_pct: 100
-          transition: 0
-  mode: single
-  variables:
-    test: 1
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-    colors:
-    - orangered
-    - green
-    - purple
-- id: '1736982033483'
-  alias: Test Valentine's Day
-  description: ''
-  triggers:
-  - trigger: time_pattern
-    seconds: /5
-  conditions: []
-  actions:
-  - condition: or
-    conditions:
-    - condition: template
-      value_template: '{{ test == 1 }}'
-    - condition: and
-      conditions:
-      - condition: template
-        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
-          }}'
-      - condition: sun
-        after: sunset
-      - condition: time
-        before: '23:59:59'
-  - parallel:
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].left}}'
-      data:
-        color_name: '{{colors[((now().second/5+0)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].right}}'
-      data:
-        color_name: '{{colors[((now().second/5+1)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].porch1}}'
-        - '{{bulbs[test].porch2}}'
-      data:
-        color_name: '{{colors[((now().second/5+2)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-  mode: single
-  variables:
-    test: 1
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-    colors:
-    - red
-    - white
-    - magenta
-- id: '1736982315986'
-  alias: Valentine's Day
-  description: ''
-  triggers:
-  - trigger: time_pattern
-    seconds: /5
-  conditions: []
-  actions:
-  - condition: or
-    conditions:
-    - condition: template
-      value_template: '{{ test == 1 }}'
-    - condition: and
-      conditions:
-      - condition: template
-        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
-          }}'
-      - condition: sun
-        after: sunset
-      - condition: time
-        before: '23:59:59'
-  - parallel:
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].left}}'
-      data:
-        color_name: '{{colors[((now().second/5+0)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].right}}'
-      data:
-        color_name: '{{colors[((now().second/5+1)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].porch1}}'
-        - '{{bulbs[test].porch2}}'
-      data:
-        color_name: '{{colors[((now().second/5+2)%3)|int]}}'
-        brightness_pct: 100
-        transition: 0
-  mode: single
-  variables:
-    test: 0
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-    colors:
-    - red
-    - white
-    - magenta
-- id: '1742079404303'
-  alias: Test St. Patrick's Day
-  description: ''
-  triggers:
-  - trigger: time_pattern
-    seconds: /4
-  conditions: []
-  actions:
-  - condition: or
-    conditions:
-    - condition: template
-      value_template: '{{ test == 1 }}'
-    - condition: and
-      conditions:
-      - condition: template
-        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17
-          }}'
-      - condition: sun
-        after: sunset
-      - condition: time
-        before: '23:59:59'
-  - parallel:
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].left}}'
-      data:
-        rgb_color:
-        - '{{r1}}'
-        - '{{g1}}'
-        - '{{b1}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id: '{{bulbs[test].right}}'
-      data:
-        rgb_color:
-        - '{{r2}}'
-        - '{{g2}}'
-        - '{{b2}}'
-        brightness_pct: 100
-        transition: 0
-    - action: light.turn_on
-      target:
-        entity_id:
-        - '{{bulbs[test].porch1}}'
-        - '{{bulbs[test].porch2}}'
-      data:
-        rgb_color:
-        - '{{r3}}'
-        - '{{g3}}'
-        - '{{b3}}'
-        brightness_pct: 100
-        transition: 0
-  mode: single
-  variables:
-    rmax: 64
-    gmax: 128
-    r1: '{{range(rmax)|random}}'
-    g1: '{{(range(gmax)|random)+gmax}}'
-    b1: '{{range(rmax-r1)|random}}'
-    r2: '{{range(rmax)|random}}'
-    g2: '{{(range(gmax)|random)+gmax}}'
-    b2: '{{range(rmax-r2)|random}}'
-    r3: '{{range(rmax)|random}}'
-    g3: '{{(range(gmax)|random)+gmax}}'
-    b3: '{{range(rmax-r3)|random}}'
-    test: 1
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
+####################
 - id: '1742156475230'
   alias: St. Patrick's Day
   description: ''
@@ -540,6 +469,199 @@
       right: light.tl_smart_bulb_2
       porch1: light.tl_smart_bulb_3
       porch2: light.tl_smart_bulb_4
+####################
+- id: '1736982315986'
+  alias: Valentine's Day
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /5
+  conditions: []
+  actions:
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ test == 1 }}'
+    - condition: and
+      conditions:
+      - condition: template
+        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
+          }}'
+      - condition: sun
+        after: sunset
+      - condition: time
+        before: '23:59:59'
+  - parallel:
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].left}}'
+      data:
+        color_name: '{{colors[((now().second/5+0)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].right}}'
+      data:
+        color_name: '{{colors[((now().second/5+1)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].porch1}}'
+        - '{{bulbs[test].porch2}}'
+      data:
+        color_name: '{{colors[((now().second/5+2)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+  mode: single
+  variables:
+    test: 0
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+    colors:
+    - red
+    - white
+    - magenta
+####################
+- id: '1760443878782'
+  alias: 'Off'
+  description: ''
+  triggers: []
+  conditions: []
+  actions:
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id:
+      - '{{bulbs[test].left}}'
+      - '{{bulbs[test].right}}'
+      - '{{bulbs[test].porch1}}'
+      - '{{bulbs[test].porch2}}'
+  mode: single
+  variables:
+    test: 0
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+####################
+- id: '1759177923071'
+  alias: White
+  description: ''
+  triggers: []
+  conditions: []
+  actions:
+  - parallel:
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 2700
+        transition: 0
+      target:
+        entity_id:
+        - '{{bulbs[test].left}}'
+        - '{{bulbs[test].right}}'
+    - action: light.turn_on
+      data:
+        brightness_pct: 100
+        color_temp_kelvin: 4600
+        transition: 0
+      target:
+        entity_id:
+        - '{{bulbs[test].porch1}}'
+        - '{{bulbs[test].porch2}}'
+  mode: single
+  variables:
+    test: 0
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+####################
+- id: '1728473574794'
+  alias: Test Christmas
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /4
+  actions:
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ test == 1 }}'
+    - condition: and
+      conditions:
+      - condition: template
+        value_template: '{% set today = now() %}
+                         {% set nov1 = today.replace(month=11,day=1) %}
+                         {% set first_thursday_offset = (3 - nov1.weekday()) % 7 %}
+                         {% set thanksgiving_day = 1 + first_thursday_offset + 21 %}
+                         {{ (today.month == 11 and today.day > thanksgiving_day) or today.month == 12 }}'
+      - condition: sun
+        after: sunset
+      - condition: time
+        before: '23:59:59'
+  - parallel:
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].left}}'
+      data:
+        color_name: '{{colors[((now().second/4+0)%2)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].right}}'
+      data:
+        color_name: '{{colors[((now().second/4+1)%2)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].porch1}}'
+        - '{{bulbs[test].porch2}}'
+      data:
+        color_name: '{{colors[((now().second/4+0)%2)|int]}}'
+        brightness_pct: 100
+        transition: 0
+  mode: single
+  variables:
+    test: 1
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+    colors:
+    - red
+    - green
+####################
 - id: '1753038949812'
   alias: Test Fourth of July
   description: ''
@@ -601,8 +723,75 @@
     - red
     - white
     - blue
-- id: '1753039064595'
-  alias: Fourth of July
+####################
+- id: '1728473606799'
+  alias: Test Halloween
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /5
+  actions:
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ test == 1 }}'
+    - condition: and
+      conditions:
+      - condition: template
+        value_template: '{{ now().month == 10 and now().day >= 10 }}'
+      - condition: sun
+        after: sunset
+      - condition: time
+        before: '23:59:59'
+  - parallel:
+    - sequence:
+      - delay: '{{range(2)|random}}'
+      - action: light.turn_on
+        target:
+          entity_id: '{{bulbs[test].left}}'
+        data:
+          color_name: '{{colors[range(3)|random]}}'
+          brightness_pct: 100
+          transition: 0
+    - sequence:
+      - delay: '{{range(2)|random}}'
+      - action: light.turn_on
+        target:
+          entity_id: '{{bulbs[test].right}}'
+        data:
+          color_name: '{{colors[range(3)|random]}}'
+          brightness_pct: 100
+          transition: 0
+    - sequence:
+      - delay: '{{range(2)|random}}'
+      - action: light.turn_on
+        target:
+          entity_id:
+          - '{{bulbs[test].porch1}}'
+          - '{{bulbs[test].porch2}}'
+        data:
+          color_name: '{{colors[range(3)|random]}}'
+          brightness_pct: 100
+          transition: 0
+  mode: single
+  variables:
+    test: 1
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+    colors:
+    - orangered
+    - green
+    - purple
+####################
+- id: '1742079404303'
+  alias: Test St. Patrick's Day
   description: ''
   triggers:
   - trigger: time_pattern
@@ -616,8 +805,8 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month
-          == 7 and now().day <= 4) }}'
+        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17
+          }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -627,14 +816,20 @@
       target:
         entity_id: '{{bulbs[test].left}}'
       data:
-        color_name: '{{colors[((now().second/4+0)%3)|int]}}'
+        rgb_color:
+        - '{{r1}}'
+        - '{{g1}}'
+        - '{{b1}}'
         brightness_pct: 100
         transition: 0
     - action: light.turn_on
       target:
         entity_id: '{{bulbs[test].right}}'
       data:
-        color_name: '{{colors[((now().second/4+1)%3)|int]}}'
+        rgb_color:
+        - '{{r2}}'
+        - '{{g2}}'
+        - '{{b2}}'
         brightness_pct: 100
         transition: 0
     - action: light.turn_on
@@ -643,12 +838,84 @@
         - '{{bulbs[test].porch1}}'
         - '{{bulbs[test].porch2}}'
       data:
-        color_name: '{{colors[((now().second/4+2)%3)|int]}}'
+        rgb_color:
+        - '{{r3}}'
+        - '{{g3}}'
+        - '{{b3}}'
         brightness_pct: 100
         transition: 0
   mode: single
   variables:
-    test: 0
+    rmax: 64
+    gmax: 128
+    r1: '{{range(rmax)|random}}'
+    g1: '{{(range(gmax)|random)+gmax}}'
+    b1: '{{range(rmax-r1)|random}}'
+    r2: '{{range(rmax)|random}}'
+    g2: '{{(range(gmax)|random)+gmax}}'
+    b2: '{{range(rmax-r2)|random}}'
+    r3: '{{range(rmax)|random}}'
+    g3: '{{(range(gmax)|random)+gmax}}'
+    b3: '{{range(rmax-r3)|random}}'
+    test: 1
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+####################
+- id: '1736982033483'
+  alias: Test Valentine's Day
+  description: ''
+  triggers:
+  - trigger: time_pattern
+    seconds: /5
+  conditions: []
+  actions:
+  - condition: or
+    conditions:
+    - condition: template
+      value_template: '{{ test == 1 }}'
+    - condition: and
+      conditions:
+      - condition: template
+        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
+          }}'
+      - condition: sun
+        after: sunset
+      - condition: time
+        before: '23:59:59'
+  - parallel:
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].left}}'
+      data:
+        color_name: '{{colors[((now().second/5+0)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id: '{{bulbs[test].right}}'
+      data:
+        color_name: '{{colors[((now().second/5+1)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+    - action: light.turn_on
+      target:
+        entity_id:
+        - '{{bulbs[test].porch1}}'
+        - '{{bulbs[test].porch2}}'
+      data:
+        color_name: '{{colors[((now().second/5+2)%3)|int]}}'
+        brightness_pct: 100
+        transition: 0
+  mode: single
+  variables:
+    test: 1
     bulbs:
     - left: light.tl_driveway_left
       right: light.tl_driveway_right
@@ -661,39 +928,35 @@
     colors:
     - red
     - white
-    - blue
-- id: '1756223495286'
-  alias: Bed 1 Toggle
+    - magenta
+####################
+- id: '1760443837224'
+  alias: Test Off
   description: ''
-  triggers:
-  - device_id: 29cf968e6eff130a63d33259608e5229
-    domain: zha
-    type: remote_button_short_press
-    subtype: button
-    trigger: device
+  triggers: []
   conditions: []
   actions:
-  - type: toggle
-    device_id: 2c36945bda912ad0119ddf421df6f5eb
-    entity_id: switch.tl_bedroom_plug_switch_1
-    domain: switch
+  - action: light.turn_off
+    data: {}
+    target:
+      entity_id:
+      - '{{bulbs[test].left}}'
+      - '{{bulbs[test].right}}'
+      - '{{bulbs[test].porch1}}'
+      - '{{bulbs[test].porch2}}'
   mode: single
-- id: '1756591537373'
-  alias: Lamp Toggle
-  description: ''
-  triggers:
-  - device_id: 4089acf071610b0aaa5ff15398eb46ce
-    domain: zha
-    type: remote_button_short_press
-    subtype: button
-    trigger: device
-  conditions: []
-  actions:
-  - type: toggle
-    device_id: e0a96ad2028f9f0f59df1eba4cecccc7
-    entity_id: d7a34cc13e8f8e1bb9026d947897e149
-    domain: light
-  mode: single
+  variables:
+    test: 1
+    bulbs:
+    - left: light.tl_driveway_left
+      right: light.tl_driveway_right
+      porch1: light.tl_porch_1
+      porch2: light.tl_porch_2
+    - left: light.tl_smart_bulb_1
+      right: light.tl_smart_bulb_2
+      porch1: light.tl_smart_bulb_3
+      porch2: light.tl_smart_bulb_4
+####################
 - id: '1759177060649'
   alias: Test White
   description: ''
@@ -731,261 +994,60 @@
       right: light.tl_smart_bulb_2
       porch1: light.tl_smart_bulb_3
       porch2: light.tl_smart_bulb_4
-- id: '1759177923071'
-  alias: White
-  description: ''
-  triggers: []
-  conditions: []
-  actions:
-  - parallel:
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 2700
-        transition: 0
-      target:
-        entity_id:
-        - '{{bulbs[test].left}}'
-        - '{{bulbs[test].right}}'
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 4600
-        transition: 0
-      target:
-        entity_id:
-        - '{{bulbs[test].porch1}}'
-        - '{{bulbs[test].porch2}}'
-  mode: single
-  variables:
-    test: 0
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-- id: '1760443837224'
-  alias: Test Off
-  description: ''
-  triggers: []
-  conditions: []
-  actions:
-  - action: light.turn_off
-    data: {}
-    target:
-      entity_id:
-      - '{{bulbs[test].left}}'
-      - '{{bulbs[test].right}}'
-      - '{{bulbs[test].porch1}}'
-      - '{{bulbs[test].porch2}}'
-  mode: single
-  variables:
-    test: 1
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-- id: '1760443878782'
-  alias: 'Off'
-  description: ''
-  triggers: []
-  conditions: []
-  actions:
-  - action: light.turn_off
-    data: {}
-    target:
-      entity_id:
-      - '{{bulbs[test].left}}'
-      - '{{bulbs[test].right}}'
-      - '{{bulbs[test].porch1}}'
-      - '{{bulbs[test].porch2}}'
-  mode: single
-  variables:
-    test: 0
-    bulbs:
-    - left: light.tl_driveway_left
-      right: light.tl_driveway_right
-      porch1: light.tl_porch_1
-      porch2: light.tl_porch_2
-    - left: light.tl_smart_bulb_1
-      right: light.tl_smart_bulb_2
-      porch1: light.tl_smart_bulb_3
-      porch2: light.tl_smart_bulb_4
-- id: '1764592518819'
-  alias: Sunset
+####################
+- id: '1756223495286'
+  alias: Bed 1 Toggle
   description: ''
   triggers:
-  - trigger: sun
-    event: sunset
+  - device_id: 29cf968e6eff130a63d33259608e5229
+    domain: zha
+    type: remote_button_short_press
+    subtype: button
+    trigger: device
   conditions: []
   actions:
-  - parallel:
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 2700
-        transition: 0
-      target:
-        entity_id:
-        - light.tl_driveway_left
-        - light.tl_driveway_right
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 4600
-        transition: 0
-      target:
-        entity_id:
-        - light.tl_porch_1
-        - light.tl_porch_2
-    - action: switch.turn_on
-      target:
-        entity_id:
-        - switch.tl_garage_plugs_switch_1
-        - switch.tl_garage_plugs_switch_2
-        - switch.tl_outside_plugs_switch_1
-        - switch.tl_outside_plugs_switch_2
-      data: {}
+  - type: toggle
+    device_id: 2c36945bda912ad0119ddf421df6f5eb
+    entity_id: switch.tl_bedroom_plug_switch_1
+    domain: switch
   mode: single
-- id: '1764600404924'
-  alias: Sunset -1 Hour
+####################
+- id: '1756591537373'
+  alias: Lamp Toggle
   description: ''
   triggers:
-  - trigger: sun
-    event: sunset
-    offset: -00:60:00
+  - device_id: 4089acf071610b0aaa5ff15398eb46ce
+    domain: zha
+    type: remote_button_short_press
+    subtype: button
+    trigger: device
   conditions: []
   actions:
-  - parallel:
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        transition: 0
-      target:
-        entity_id:
-        - light.tl_lamp
-        - light.sink_light
-    - action: switch.turn_on
-      data: {}
-      target:
-        entity_id:
-        - switch.tl_bedroom_plug_switch_1
-        - switch.tl_bedroom_plug_switch_2
-        - switch.tl_fireplace
+  - type: toggle
+    device_id: e0a96ad2028f9f0f59df1eba4cecccc7
+    entity_id: d7a34cc13e8f8e1bb9026d947897e149
+    domain: light
   mode: single
-- id: '1764626646958'
-  alias: Sunrise
-  description: ''
-  triggers:
-  - trigger: sun
-    event: sunrise
-  conditions: []
-  actions:
-  - parallel:
-    - action: light.turn_off
-      data: {}
-      target:
-        entity_id:
-        - light.tl_driveway_left
-        - light.tl_driveway_right
-        - light.tl_porch_1
-        - light.tl_porch_2
-    - action: switch.turn_on
-      data: {}
-      target:
-        entity_id:
-        - switch.unnamed_ks240_led_3
-        - switch.tl_garage_plugs_switch_2
-        - switch.tl_outside_plugs_switch_2
-        - switch.tl_village_plug
-        - switch.christmas
-        - switch.mantle
-  mode: single
-- id: '1764634475106'
-  alias: 08:30
+####################
+- id: '1767464158138'
+  alias: Sandpiper 01:00
   description: ''
   triggers:
   - trigger: time
-    at: 08:30:00
-  conditions: []
-  actions:
-  - action: switch.turn_on
-    data: {}
-    target:
-      entity_id:
-      - switch.tl_cpap_power
-      - switch.tl_inside_plug
-  mode: single
-- id: '1764680549081'
-  alias: 00:00
-  description: ''
-  triggers:
-  - trigger: time
-    at: 00:00:00
+    at: 01:00:00
   conditions: []
   actions:
   - parallel:
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 2700
-        transition: 0
-      target:
-        entity_id:
-        - light.tl_driveway_left
-        - light.tl_driveway_right
-    - action: light.turn_on
-      data:
-        brightness_pct: 100
-        color_temp_kelvin: 4600
-        transition: 0
-      target:
-        entity_id:
-        - light.tl_porch_1
-        - light.tl_porch_2
-    - action: switch.turn_off
-      target:
-        entity_id:
-        - switch.tl_garage_plugs_switch_1
-        - switch.tl_garage_plugs_switch_2
-        - switch.tl_outside_plugs_switch_1
-        - switch.tl_outside_plugs_switch_2
-      data: {}
+    - type: turn_off
+      device_id: 1976c33dbb1b4f0811651e48765bb48b
+      entity_id: e95c86f56af83ee38f01f4eedd4dbacf
+      domain: switch
+    - type: turn_off
+      device_id: cabbb26eac36e16da092e7a8c8540db8
+      entity_id: 5d3d4ee74c591bbb334c2863d57bd8c7
+      domain: switch
   mode: single
-- id: '1764851971534'
-  alias: Vacay Off
-  description: ''
-  triggers:
-  - trigger: time
-    at: '23:30:00'
-  conditions: []
-  actions:
-  - parallel:
-    - action: light.turn_off
-      data: {}
-      target:
-        entity_id:
-        - light.tl_lamp
-        - light.sink_light
-    - action: switch.turn_off
-      data: {}
-      target:
-        entity_id:
-        - switch.tl_bedroom_plug_switch_1
-        - switch.tl_bedroom_plug_switch_2
-        - switch.tl_fireplace
-        - switch.christmas
-        - switch.mantle
-  mode: single
+####################
 - id: '1767463933236'
   alias: Sandpiper Sunrise
   description: ''
@@ -1004,6 +1066,7 @@
       entity_id: 6be889f16792e7f5766b4a825ad6b245
       domain: light
   mode: single
+####################
 - id: '1767464025459'
   alias: Sandpiper Sunset
   description: ''
@@ -1039,45 +1102,22 @@
       entity_id: 5d3d4ee74c591bbb334c2863d57bd8c7
       domain: switch
   mode: single
-- id: '1767464158138'
-  alias: Sandpiper 01:00
+####################
+- id: '1767492210337'
+  alias: Good Morning
   description: ''
-  triggers:
-  - trigger: time
-    at: 01:00:00
+  triggers: []
   conditions: []
   actions:
   - parallel:
-    - type: turn_off
-      device_id: 1976c33dbb1b4f0811651e48765bb48b
-      entity_id: e95c86f56af83ee38f01f4eedd4dbacf
-      domain: switch
-    - type: turn_off
-      device_id: cabbb26eac36e16da092e7a8c8540db8
-      entity_id: 5d3d4ee74c591bbb334c2863d57bd8c7
-      domain: switch
+    - action: switch.turn_on
+      target:
+        entity_id: switch.goodmorning_switches
+    - action: fan.turn_off
+      target:
+        entity_id: fan.bedroom
   mode: single
-- id: '1767464974414'
-  alias: 02:30
-  description: ''
-  triggers:
-  - trigger: time
-    at: 02:30:00
-  conditions: []
-  actions:
-  - type: turn_off
-    device_id: ffbada70f491a35192cd25caae7e820d
-    entity_id: 5b70c35aa0cce862fe31ceb3f76437fc
-    domain: light
-  - type: turn_off
-    device_id: c10aeb3d91b7875464246c35b103da3d
-    entity_id: c26995146f5f272995a0fd3eceb7baa9
-    domain: light
-  - type: turn_off
-    device_id: aec02254c63450d985e844f71469ed6e
-    entity_id: fdf2323f5365cf33bdde0b8a8f97ec89
-    domain: light
-  mode: single
+####################
 - id: '1767465927046'
   alias: Good Night
   description: ''
@@ -1110,20 +1150,7 @@
       target:
         entity_id: fan.playroom
   mode: single
-- id: '1767492210337'
-  alias: Good Morning
-  description: ''
-  triggers: []
-  conditions: []
-  actions:
-  - parallel:
-    - action: switch.turn_on
-      target:
-        entity_id: switch.goodmorning_switches
-    - action: fan.turn_off
-      target:
-        entity_id: fan.bedroom
-  mode: single
+####################
 - id: '1767535516101'
   alias: Test
   description: ''
