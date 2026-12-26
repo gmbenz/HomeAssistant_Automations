@@ -143,7 +143,7 @@
   - condition: or
     conditions:
     - condition: template
-      value_template: '{{ test == 0}}'
+      value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
       - condition: template
