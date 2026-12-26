@@ -209,6 +209,7 @@
     - condition: template
       value_template: '{{ test == 1 }}'
     - condition: and
+      # Run from the day after Thanksgiving until the end of December between sunset and midnight
       conditions:
       - condition: template
         value_template: '{% set today = now() %}
@@ -276,6 +277,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from June 28 to July 4 between sunset and midnight
       - condition: template
         value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month == 7 and now().day <= 4) }}'
       - condition: sun
@@ -336,18 +338,21 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # End at midnight
+      - condition: time
+        before: '23:59:59'
       - condition: or
         conditions:
+        # Start at 5 on Halloween so the trick or treaters can see the lights
+        - condition: template
+          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
+        # Run from 10/10 to 10/31 after sunset
         - condition: and
           conditions:
           - condition: template
             value_template: '{{ now().month == 10 and now().day >= 10 }}'
           - condition: sun
             after: sunset
-        - condition: template
-          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
-      - condition: time
-        before: '23:59:59'
   - parallel:
     - sequence:
       - delay: '{{range(2)|random}}'
@@ -409,6 +414,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from March 11 to March 17 between sunset and midnight
       - condition: template
         value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17 }}'
       - condition: sun
@@ -486,6 +492,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from February 8 to February 14 between sunset and midnight
       - condition: template
         value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14 }}'
       - condition: sun
@@ -613,6 +620,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from the day after Thanksgiving until the end of December between sunset and midnight
       - condition: template
         value_template: '{% set today = now() %}
                          {% set nov1 = today.replace(month=11,day=1) %}
@@ -679,6 +687,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from June 28 to July 4 between sunset and midnight
       - condition: template
         value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month == 7 and now().day <= 4) }}'
       - condition: sun
@@ -733,33 +742,27 @@
   - trigger: time_pattern
     seconds: /5
   actions:
-    # OR1
   - condition: or
     conditions:
-    # OR1
     - condition: template
       value_template: '{{ test == 1 }}'
-    # OR1
-      # AND2
     - condition: and
       conditions:
-      # AND2
-        # OR3
+      # End at midnight
+      - condition: time
+        before: '23:59:59'
       - condition: or
         conditions:
-        # OR3
+        # Start at 5 on Halloween so the trick or treaters can see the lights
+        - condition: template
+          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
+        # Run from 10/10 to 10/31 after sunset
         - condition: and
           conditions:
           - condition: template
             value_template: '{{ now().month == 10 and now().day >= 10 }}'
           - condition: sun
             after: sunset
-        # OR3
-        - condition: template
-          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
-      # AND2
-      - condition: time
-        before: '23:59:59'
   - parallel:
     - sequence:
       - delay: '{{range(2)|random}}'
@@ -821,6 +824,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from March 11 to March 17 between sunset and midnight
       - condition: template
         value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17 }}'
       - condition: sun
@@ -898,6 +902,7 @@
       value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
+      # Run from February 8 to February 14 between sunset and midnight
       - condition: template
         value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14 }}'
       - condition: sun
