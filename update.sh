@@ -1,6 +1,9 @@
 #!/bin/bash
 set -x
 
+# Update command:
+# ssh root@homeassistant /root/github/HomeAssistant_Automations/update.sh
+
 git -C /root/github/HomeAssistant_Automations pull
 cp /homeassistant/automations.yaml /homeassistant/backup/automations.yaml-$(date +%Y%m%d%H%M%S)
 cp /root/github/HomeAssistant_Automations/automations.yaml /homeassistant/automations.yaml

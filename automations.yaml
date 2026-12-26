@@ -733,16 +733,31 @@
   - trigger: time_pattern
     seconds: /5
   actions:
+    # OR1
   - condition: or
     conditions:
+    # OR1
     - condition: template
       value_template: '{{ test == 1 }}'
+    # OR1
+      # AND2
     - condition: and
       conditions:
-      - condition: template
-        value_template: '{{ now().month == 10 and now().day >= 10 }}'
-      - condition: sun
-        after: sunset
+      # AND2
+        # OR3
+      - condition: or
+        conditions:
+        # OR3
+        - condition: and
+          conditions:
+          - condition: template
+            value_template: '{{ now().month == 10 and now().day >= 10 }}'
+          - condition: sun
+            after: sunset
+        # OR3
+        - condition: template
+          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
+      # AND2
       - condition: time
         before: '23:59:59'
   - parallel:
