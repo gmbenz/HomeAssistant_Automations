@@ -1,4 +1,6 @@
 ####################
+# Daily
+####################
 - id: '1764680549081'
   alias: 00:00
   description: ''
@@ -193,6 +195,8 @@
         - switch.mantle
   mode: single
 ####################
+# Holidays
+####################
 - id: '1723380157374'
   alias: Christmas
   description: ''
@@ -207,10 +211,11 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{% set today = now() %} {% set nov1 = today.replace(month=11,
-          day=1) %} {% set first_thursday_offset = (3 - nov1.weekday()) % 7 %} {%
-          set thanksgiving_day = 1 + first_thursday_offset + 21 %} {{ (today.month
-          == 11 and today.day > thanksgiving_day) or today.month == 12 }}'
+        value_template: '{% set today = now() %}
+                         {% set nov1 = today.replace(month=11,day=1) %}
+                         {% set first_thursday_offset = (3 - nov1.weekday()) % 7 %}
+                         {% set thanksgiving_day = 1 + first_thursday_offset + 21 %}
+                         {{ (today.month == 11 and today.day > thanksgiving_day) or today.month == 12 }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -272,8 +277,7 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month
-          == 7 and now().day <= 4) }}'
+        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month == 7 and now().day <= 4) }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -341,8 +345,7 @@
           - condition: sun
             after: sunset
         - condition: template
-          value_template: '{{ now().month == 10 and now().day == 31 and now().hour
-            >= 5 }}'
+          value_template: '{{ now().month == 10 and now().day == 31 and now().hour >= 5 }}'
       - condition: time
         before: '23:59:59'
   - parallel:
@@ -407,8 +410,7 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17
-          }}'
+        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17 }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -485,8 +487,7 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
-          }}'
+        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14 }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -597,6 +598,8 @@
       porch1: light.tl_smart_bulb_3
       porch2: light.tl_smart_bulb_4
 ####################
+# Test Holidays
+####################
 - id: '1728473574794'
   alias: Test Christmas
   description: ''
@@ -673,12 +676,11 @@
   - condition: or
     conditions:
     - condition: template
-      value_template: '{{ test == 0 }}'
+      value_template: '{{ test == 1 }}'
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month
-          == 7 and now().day <= 4) }}'
+        value_template: '{{ (now().month == 6 and now().day >= 28) or (now().month == 7 and now().day <= 4) }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -805,8 +807,7 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17
-          }}'
+        value_template: '{{ now().month == 3 and 10 < now().day and now().day <= 17 }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -883,8 +884,7 @@
     - condition: and
       conditions:
       - condition: template
-        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14
-          }}'
+        value_template: '{{ now().month == 2 and 7 < now().day and now().day <= 14 }}'
       - condition: sun
         after: sunset
       - condition: time
@@ -995,6 +995,8 @@
       porch1: light.tl_smart_bulb_3
       porch2: light.tl_smart_bulb_4
 ####################
+# Zigbee
+####################
 - id: '1756223495286'
   alias: Bed 1 Toggle
   description: ''
@@ -1028,6 +1030,8 @@
     entity_id: d7a34cc13e8f8e1bb9026d947897e149
     domain: light
   mode: single
+####################
+# Sandpiper
 ####################
 - id: '1767464158138'
   alias: Sandpiper 01:00
@@ -1102,6 +1106,8 @@
       entity_id: 5d3d4ee74c591bbb334c2863d57bd8c7
       domain: switch
   mode: single
+####################
+# Ungrouped
 ####################
 - id: '1767492210337'
   alias: Good Morning
